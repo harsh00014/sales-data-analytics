@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Data Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+        }
+        h1 {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+        }
+        .chart-container {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Sales Data Analytics Dashboard</h1>
+
+<div class="chart-container">
+    <h2>Monthly Sales (Bar Chart)</h2>
+    <canvas id="barChart"></canvas>
+</div>
+
+<div class="chart-container">
+    <h2>Sales Distribution (Pie Chart)</h2>
+    <canvas id="pieChart"></canvas>
+</div>
+
+<script>
+    // Bar Chart
+    const barCtx = document.getElementById('barChart');
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+            datasets: [{
+                label: 'Sales (₹)',
+                data: [12000, 19000, 15000, 22000, 18000],
+                backgroundColor: 'rgba(52, 152, 219, 0.7)'
+            }]
+        }
+    });
+
+    // Pie Chart
+    const pieCtx = document.getElementById('pieChart');
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Electronics', 'Clothing', 'Groceries'],
+            datasets: [{
+                data: [40, 30, 30],
+                backgroundColor: ['#e74c3c', '#f1c40f', '#2
